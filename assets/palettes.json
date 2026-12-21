@@ -1,0 +1,108 @@
+{
+  "palettes": [
+    {
+      "id": "obsidian-monolith",
+      "name": "Obsidian Monolith",
+      "mood": "dark-luxury",
+      "description": "Deep architectural charcoal with warm bronze highlights and cool twilight fog — suited for towers, flagship developments, and shader-led heroes.",
+      "tokens": {
+        "--bg": "#0B0C0E",
+        "--surface": "#121418",
+        "--ink": "#F2EFE9",
+        "--ink-muted": "#9E9B95",
+        "--accent": "#C8A97E",
+        "--accent-cool": "#7FA4C8",
+        "--rule": "rgba(242, 239, 233, 0.12)"
+      },
+      "three": {
+        "fog": "#0B0C0E",
+        "keyLight": "#FFD9B3",
+        "rimLight": "#7FA4C8",
+        "exposure": 1.05
+      },
+      "typography": {
+        "display": "Cormorant Garamond",
+        "body": "Inter",
+        "mono": "JetBrains Mono"
+      }
+    },
+    {
+      "id": "warm-travertine",
+      "name": "Warm Travertine Editorial",
+      "mood": "light-editorial",
+      "description": "Sunlit limestone and linen paper with deep espresso ink and antique brass — suited for residential villas, studios, and gallery-paced portfolios.",
+      "tokens": {
+        "--bg": "#F3EFEA",
+        "--surface": "#EAE3DA",
+        "--ink": "#191715",
+        "--ink-muted": "#5E574F",
+        "--accent": "#9B7E52",
+        "--accent-cool": "#6B7C85",
+        "--rule": "rgba(25, 23, 21, 0.14)"
+      },
+      "three": {
+        "fog": "#EAE3DA",
+        "keyLight": "#FFF1DC",
+        "rimLight": "#C7D2DA",
+        "exposure": 1.08
+      },
+      "typography": {
+        "display": "Instrument Serif",
+        "body": "DM Sans",
+        "mono": "IBM Plex Mono"
+      }
+    },
+    {
+      "id": "architectural-blueprint",
+      "name": "Architectural Blueprint",
+      "mood": "technical-minimal",
+      "description": "Drafting-slate light surface with charcoal ink and restrained vermilion index markers — suited for masterplans, floorplan systems, and modular showcases.",
+      "tokens": {
+        "--bg": "#EAECEF",
+        "--surface": "#E0E3E8",
+        "--ink": "#11151B",
+        "--ink-muted": "#4F5966",
+        "--accent": "#C84B31",
+        "--accent-cool": "#2D5A88",
+        "--rule": "rgba(17, 21, 27, 0.14)"
+      },
+      "three": {
+        "fog": "#EAECEF",
+        "keyLight": "#FFFFFF",
+        "rimLight": "#8BA4C2",
+        "exposure": 1.0
+      },
+      "typography": {
+        "display": "Space Grotesk",
+        "body": "Inter",
+        "mono": "Space Mono"
+      }
+    },
+    {
+      "id": "twilight-coastal",
+      "name": "Twilight Coastal Glass",
+      "mood": "dusk-atmospheric",
+      "description": "Muted blue-slate dusk backdrop paired with champagne sand accents — suited for oceanfront residences, glass pavilions, and day/dusk/night toggles.",
+      "tokens": {
+        "--bg": "#0F1720",
+        "--surface": "#16212E",
+        "--ink": "#F4F1EC",
+        "--ink-muted": "#9AAAB8",
+        "--accent": "#D8C3A5",
+        "--accent-cool": "#5C8AB0",
+        "--rule": "rgba(244, 241, 236, 0.13)"
+      },
+      "three": {
+        "fog": "#0F1720",
+        "keyLight": "#FFCE9E",
+        "rimLight": "#5C8AB0",
+        "exposure": 1.02
+      },
+      "typography": {
+        "display": "Fraunces",
+        "body": "Manrope",
+        "mono": "JetBrains Mono"
+      }
+    }
+  ]
+}
