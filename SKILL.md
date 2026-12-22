@@ -13,7 +13,7 @@ compatibility: >-
   Optional scripts/extract_frames.py requires Python 3.9+ and FFmpeg on PATH.
 metadata:
   author: 0xHuzaifa
-  version: "1.3.0"
+  version: "1.4.0"
   category: creative-web-motion
   tags:
     - gsap
@@ -58,8 +58,9 @@ Pick **one primary mode** (optionally blending subtle secondary craft) based on 
 | **Mode 2 — 2D WebGL Photo Shaders** | Photography-led sites wanting fluid, liquid, tactile WebGL depth **with zero 3D modeling** | Plane-per-photo GLSL hover ripples, scroll-velocity RGB/wave distortion, smooth cross-fade curtain dissolves, subtle film grain | [signature-recipes.md](./references/signature-recipes.md), [threejs-shaders.md](./references/threejs-shaders.md) |
 | **Mode 3 — Cinematic Media Scroll** | Supplied footage, pre-rendered 3D, or authorized AI video (e.g., Flow/Veo, Higgsfield) | Seek-optimized `-g 1` MP4 (`assets/scrub-video.mjs`) or rolling-window WebP `<canvas>` frames with DOM copy choreographed over quiet zones | [cinematic-media.md](./references/cinematic-media.md) |
 | **Mode 4 — True Real-Time 3D *(Opt-In Only)*** | User explicitly wants interactive 3D/orbit/configurator **and** has a real `.glb`, Sculta architectural massing, or intentional abstract sculpture | Baked lighting or cohesive HDRI, single interpolated sun/shadow rig, Fresnel glass, curated viewpoints, opt-in Orbit mode | [threejs-shaders.md](./references/threejs-shaders.md), [asset-media-pipeline.md](./references/asset-media-pipeline.md) |
+| **Mode 5 — Flagship Hybrid *(ERA × STILL/FORM Pattern)*** | Best of both worlds for luxury real estate, architecture & hardware without a photoreal `.glb` | **Photorealistic paired Day/Night layered hero** (drifting mist + `⊙` spatial hotspot pins) paired with a **dedicated sculptural 3D Digital Twin** (exploded vertical floor slices, Solid ↔ Fresnel X-Ray Hologram shader, live `THREE.Plane` section cutaway, and 3D-projected `⊙` pins linking directly to matching interior photos) | [signature-recipes.md](./references/signature-recipes.md), [threejs-shaders.md](./references/threejs-shaders.md) |
 
-> **Fidelity Kill-Switch:** **Never** build a photorealistic building, vehicle, product, or furniture out of primitive `BoxGeometry` / `DodecahedronGeometry` blocks and place it next to photorealistic photographs. If you lack a coherent 3D asset, **switch immediately to Mode 1 or Mode 2** — or frame procedural 3D explicitly as an intentional stylized maquette/diagram matching the visual tone.
+> **Fidelity Kill-Switch:** **Never** build a photorealistic building, vehicle, product, or furniture out of primitive `BoxGeometry` / `DodecahedronGeometry` blocks and place it next to photorealistic photographs. If you lack a coherent `.glb` asset, **use Mode 1/2** — OR build **Mode 5**: keep photography strictly photoreal, and present your real-time 3D explicitly as an **iconic architectural maquette / Fresnel hologram / exploded study** with crisp glowing structural edges and zero fake box sofas or pancake trees.
 
 **One motion owner rule:** Commit to **one** primary JS choreographer (`GSAP` *or* `Anime.js v4`). Never animate the same element/property with both.
 

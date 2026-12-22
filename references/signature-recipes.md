@@ -236,3 +236,14 @@ void main() {
 ```
 
 *Keep distortion subtle:* If copy sits near the image, cap `uVelocity` shift at `0.004` so photographs still read as crisp editorial art, not warped memes. Always keep the underlying `<img>` accessible (`alt`, SEO, fallback when WebGL is unavailable).
+
+---
+
+## 10. Mode 5 — Paired Day/Night Crossfade Hero + Spatial Hotspot Pins (`⊙`)
+
+Inspired by *ERA Residence*: keep architecture **100% photorealistic** while giving instant atmosphere control and interactive spatial exploration — **no heavy 3D download required above the fold**.
+
+- Generate or shoot **two matched renders** from the exact same camera angle (`hero-day.jpg` + `hero-night.jpg`).
+- Stack both full-bleed inside the hero frame; crossfade `opacity` smoothly when toggling `data-mood="day" | "dusk" | "night"` (zero layout shift, instant visual reward!).
+- Float subtle pulsing circular hotspot buttons (`button.hotspot-pin`, `aria-expanded`) at percentage coordinates over key architectural moments (Pool, Cantilever, Salon). Clicking reveals a compact plate card or smoothly scrolls/flies to that matching view in the 3D Architectural Twin.
+- Add a slow, soft CSS radial mist/cloud layer drifting across the sky (`pointer-events: none`) and a rotating minimalist circular emblem mark for unmistakable editorial polish.

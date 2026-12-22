@@ -6,6 +6,13 @@ Build an award-caliber creative website from a short brief or redesign an existi
 2. **Mode 2 — 2D WebGL Photo Shaders** — Subtle GLSL wave/lens/RGB distortion directly on real photographs (no 3D models needed).
 3. **Mode 3 — Cinematic Media Scroll** — Supplied footage, pre-rendered 3D, or authorized AI video converted to a seekable `-g 1` MP4 (`assets/scrub-video.mjs`) or rolling WebP canvas frames.
 4. **Mode 4 — True Real-Time 3D *(Opt-in only)*** — Used only when a worthy `.glb`, Sculta massing, or intentional abstract sculpture exists (or interactive 3D is explicitly requested).
+5. **Mode 5 — Flagship Hybrid *(ERA × STILL/FORM Pattern)*** — Photorealistic paired Day/Night layered hero (drifting mist + `⊙` spatial hotspot pins) paired with a dedicated sculptural 3D Digital Twin (exploded vertical floor slices, Solid ↔ Fresnel X-Ray Hologram shader, live `THREE.Plane` section cutaway, and 3D-projected `⊙` pins linking back to real photos).
+
+## What's New in v1.4.0
+
+- **Mode 5 — Flagship Hybrid (`ERA × STILL/FORM`):** Real-world pattern learned from inspecting *ERA Residence* and *STILL / FORM* — keep hero photography 100% photorealistic with paired Day/Night renders + `⊙` spatial pins, and present real-time Three.js as an intentional **exploded maquette / Fresnel X-Ray hologram / live section cutaway** rather than fake box furniture.
+- **Added GLSL Hologram, `THREE.Plane` Section-Cut & 3D→2D Pin Projection snippets** in [`references/threejs-shaders.md`](references/threejs-shaders.md).
+- **Added Paired Day/Night Hero & Spatial Hotspot recipe** in [`references/signature-recipes.md`](references/signature-recipes.md).
 
 ## What's New in v1.3.0
 
