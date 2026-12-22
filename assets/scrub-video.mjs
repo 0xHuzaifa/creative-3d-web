@@ -7,7 +7,7 @@ export function mountScrub(video, src) {
     raf = 0
     const duration = video.duration
     if (!active || video.seeking || !Number.isFinite(duration) || duration <= 0) return
-    const target = progress * Math.max(0, duration - 0.001)
+    const target = progress * Math.max(0, duration - 1 / 24)
     if (Math.abs(video.currentTime - target) > 0.001) video.currentTime = target
     else if (video.hidden && video.readyState >= 2) video.hidden = false
   }

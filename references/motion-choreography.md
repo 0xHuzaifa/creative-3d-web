@@ -67,7 +67,57 @@ gsap.ticker.lagSmoothing(0); // Critical: prevents scroll jump after tab switch
     },
   });
   ```
-- **Scroll-Driven Three.js Camera Path:** Animate a plain JS state object (`camState = { x, y, z, tx, ty, tz, uProgress }`) inside a scrubbed `gsap.timeline()`, then smoothly `lerp` the real Three.js camera toward `camState` in your render loop.
+- **Scroll-Driven Camera / State Path (Single-Owner Rule):** Never stack multiple independent `gsap.fromTo()` ScrollTriggers on the same state object — overlapping ranges snap during fast scrolls and anchor jumps. Use **one** ordered waypoint interpolator (with explicit holds across pinned galleries):
+  ```js
+  const WAYPOINTS = [
+    { at: 0.0, x: 14, y: 5, z: 22, tx: 0, ty: 3, tz: 0 },
+    { at: 0.35, x: -14, y: 4, z: 16, tx: -1, ty: 3, tz: 0 },
+    { at: 0.55, x: -14, y: 4, z: 16, tx: -1, ty: 3, tz: 0 }, // hold across gallery
+    { at: 1.0, x: 16, y: 22, z: 24, tx: 0, ty: 2, tz: 0 },
+  ];
+
+  function sampleWaypoints(progress, out) {
+    const p = gsap.utils.clamp(0, 1, progress);
+    let a = WAYPOINTS[0], b = WAYPOINTS[WAYPOINTS.length - 1];
+    for (let i = 0; i < WAYPOINTS.length - 1; i++) {
+      if (p >= WAYPOINTS[i].at && p <= WAYPOINTS[i + 1].at) {
+        a = WAYPOINTS[i];
+        b = WAYPOINTS[i + 1];
+        break;
+      }
+    }
+    const span = Math.max(0.0001, b.at - a.at);
+    const t = (p - a.at) / span;
+    for (const k of ['x', 'y', 'z', 'tx', 'ty', 'tz']) out[k] = a[k] + (b[k] - a[k]) * t;
+  }
+
+  ScrollTrigger.create({
+    start: 0,
+    end: 'max',
+    onUpdate: (self) => sampleWaypoints(self.progress, camState),
+  });
+  ```
+- **Completion-Signal Scroll Jumps (Never `setTimeout`):** When entering free-orbit or locking scroll after navigating to a section, pass Lenis's `onComplete` callback (and cancel if interrupted):
+  ```js
+  lenis.scrollTo('#hero', {
+    duration: 1.2,
+    onComplete: () => {
+      if (pendingOrbit) setOrbitMode(true);
+    },
+  });
+  ```
+- **No-Collision Fixed-HUD Safe Zones:** Reserve space explicitly so bottom docks or right-side rails never cover headings, stats, body copy, captions, footer links, or clickable cards — and auto-hide them during opaque galleries, modals, and orbit mode:
+  ```css
+  :root {
+    --hud-bottom-safe: 5.5rem;
+    --hud-rail-safe: clamp(0rem, 9vw, 8.5rem);
+  }
+  .chapter {
+    padding-bottom: calc(3rem + var(--hud-bottom-safe));
+    padding-right: max(var(--gutter), var(--hud-rail-safe));
+  }
+  ```
+- **Accessible Tabs (Roving `tabindex` + Arrow Keys):** Any `role="tablist"` switcher (floorplans, materials, views) must manage `tabindex` (`0` active, `-1` inactive) and handle `ArrowLeft` / `ArrowRight` / `Home` / `End`.
 - **Responsive + Reduced Motion:** Wrap all ScrollTrigger code inside `gsap.matchMedia()` so desktop-only pins unmount cleanly on mobile and respect `(prefers-reduced-motion: reduce)`.
 - **React/Next.js:** Use `useGSAP()` from `@gsap/react` (or `gsap.context()` + `ctx.revert()` in `useEffect` cleanup).
 

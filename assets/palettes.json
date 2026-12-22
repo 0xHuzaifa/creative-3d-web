@@ -4,7 +4,13 @@
       "id": "obsidian-monolith",
       "name": "Obsidian Monolith",
       "mood": "dark-luxury",
-      "description": "Deep architectural charcoal with warm bronze highlights and cool twilight fog — suited for towers, flagship developments, and shader-led heroes.",
+      "recommendedMode": "Mode 1 (GSAP editorial) or Mode 2 (2D photo shader); Mode 4 only with real .glb/sculpture",
+      "motion": {
+        "ease": "power4.out",
+        "lenisLerp": 0.08,
+        "tempo": "deliberate-heavy"
+      },
+      "description": "Deep architectural charcoal with warm bronze highlights and cool twilight fog — suited for towers, flagship developments, hardware, and dark editorial portfolios.",
       "tokens": {
         "--bg": "#0B0C0E",
         "--surface": "#121418",
@@ -30,7 +36,13 @@
       "id": "warm-travertine",
       "name": "Warm Travertine Editorial",
       "mood": "light-editorial",
-      "description": "Sunlit limestone and linen paper with deep espresso ink and antique brass — suited for residential villas, studios, and gallery-paced portfolios.",
+      "recommendedMode": "Mode 1 (GSAP aperture + parallax + SVG blueprint)",
+      "motion": {
+        "ease": "power4.out",
+        "lenisLerp": 0.09,
+        "tempo": "calm-gallery"
+      },
+      "description": "Sunlit limestone and linen paper with deep espresso ink and antique brass — suited for residential villas, studios, hospitality, and gallery-paced portfolios.",
       "tokens": {
         "--bg": "#F3EFEA",
         "--surface": "#EAE3DA",
@@ -56,7 +68,13 @@
       "id": "architectural-blueprint",
       "name": "Architectural Blueprint",
       "mood": "technical-minimal",
-      "description": "Drafting-slate light surface with charcoal ink and restrained vermilion index markers — suited for masterplans, floorplan systems, and modular showcases.",
+      "recommendedMode": "Mode 1 (GSAP + SVG line-draw + Flip)",
+      "motion": {
+        "ease": "power3.out",
+        "lenisLerp": 0.11,
+        "tempo": "crisp-drafting"
+      },
+      "description": "Drafting-slate light surface with charcoal ink and restrained vermilion index markers — suited for masterplans, floorplan systems, engineering SaaS, and modular showcases.",
       "tokens": {
         "--bg": "#EAECEF",
         "--surface": "#E0E3E8",
@@ -82,7 +100,13 @@
       "id": "twilight-coastal",
       "name": "Twilight Coastal Glass",
       "mood": "dusk-atmospheric",
-      "description": "Muted blue-slate dusk backdrop paired with champagne sand accents — suited for oceanfront residences, glass pavilions, and day/dusk/night toggles.",
+      "recommendedMode": "Mode 1 (editorial photo curtain) or Mode 3 (cinematic media scroll)",
+      "motion": {
+        "ease": "expo.out",
+        "lenisLerp": 0.085,
+        "tempo": "fluid-horizon"
+      },
+      "description": "Muted blue-slate dusk backdrop paired with champagne sand accents — suited for oceanfront residences, glass pavilions, travel, and day/dusk/night toggles.",
       "tokens": {
         "--bg": "#0F1720",
         "--surface": "#16212E",

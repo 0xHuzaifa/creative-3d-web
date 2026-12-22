@@ -30,7 +30,20 @@ renderer.toneMappingExposure = 1.05;
 
 ---
 
-## 2. Procedural Lighting & Luxury Materials
+## 2. Procedural Lighting, Mood Sync & Luxury Materials
+
+### Single Interpolated Sun Direction (Sky + Reflections + Shadows)
+Never hardcode `keyLight.position` while animating a sky shader's `uSunDir` — shadows will point away from the visible sun. Drive **all three** from one interpolated vector:
+
+```js
+const _sunPos = new THREE.Vector3();
+// Inside render loop after lerping skyMat.uniforms.uSunDir.value toward target.sunDir:
+_sunPos.copy(skyMat.uniforms.uSunDir.value).multiplyScalar(32);
+keyLight.position.copy(_sunPos);
+waterMat.uniforms.uSunDir.value.copy(skyMat.uniforms.uSunDir.value);
+```
+
+Keep **interior emissives and outdoor bollards off (`0.0`) in bright daylight**, and clamp bloom threshold (`>= 0.92`) so warm interior walls never clip into chartreuse yellow-green under ACESFilmic.
 
 ### Environment Lighting (Without Giant HDR Files)
 For lightweight scenes, synthesize a soft architectural studio/sky environment with `PMREMGenerator` + `RoomEnvironment` (from `three/examples/jsm/environments/RoomEnvironment.js`), or load one compact `.hdr` (≤ 1–2 MB, 1K resolution).
@@ -52,8 +65,11 @@ For lightweight scenes, synthesize a soft architectural studio/sky environment w
 ### A. Noise-Based Architectural Dissolve / Transition
 Pass `uProgress` (`0.0 → 1.0`) from GSAP ScrollTrigger or Anime.js `onScroll()`. Discard fragments below a smooth noise threshold and illuminate a thin emissive edge (`smoothstep(edge, edge + 0.04, n)`), giving continuous spatial transitions between chapters (inspired by *Hubtown* and *Igloo Inc.*).
 
-### B. Subtle Screen-Space Film Grain + Vignette
-Rather than stacking 6 expensive full-screen passes, combine vignette, mild chromatic shift (keep ≤ `0.0015`), and animated monochrome film grain (`0.025–0.04` alpha) into **one single final shader pass**. Film grain immediately breaks sterile digital banding on dark gradients.
+### B. Subtle Screen-Space Film Grain + Vignette (Apply Grain **Once**)
+Rather than stacking 6 expensive full-screen passes, combine vignette, mild chromatic shift (keep ≤ `0.0015`), and animated monochrome film grain (`0.025–0.04` alpha) into **one single final shader pass**. **Do not** also render a full-viewport CSS SVG `<feTurbulence>` grain overlay on top — double grain muddies shadows and wastes compositing cost.
+
+### B2. 2D Photo-Shader Plane (Mode 2 — Zero 3D Models)
+For photography-led sites wanting tactile liquid wave/RGB distortion without building any 3D geometry, render simple `PlaneGeometry` meshes mapped to the site's high-res photographs using the fragment shader in [signature-recipes.md](./signature-recipes.md#9-mode-2--2d-webgl-photo-distortion-shader-no-3d-models).
 
 ### C. Zero-GC Render Loops & `InstancedMesh`
 - Repeat elements (window louvers, facade fins, floating dust motes, structural columns) **must** use `THREE.InstancedMesh` instead of hundreds of individual meshes — keeps draw calls tiny.
@@ -87,15 +103,18 @@ For interactive architectural hover/picking over high-poly `.glb` models, instal
 
 ## 5. Clean Disposal (SPA / Route Changes / Hot Reload)
 
-Always dispose GPU resources when tearing down a scene:
+Dispose throwaway helper geometries immediately (e.g., `const tmp = new THREE.BoxGeometry(...); const edges = new THREE.EdgesGeometry(tmp); tmp.dispose();`). On teardown, deduplicate shared materials with a `Set`:
 
 ```js
 export function disposeScene(scene, renderer, composer) {
+  const seenMats = new Set();
   scene.traverse((obj) => {
     if (obj.geometry) obj.geometry.dispose();
     if (obj.material) {
       const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
       for (const mat of materials) {
+        if (seenMats.has(mat)) continue;
+        seenMats.add(mat);
         for (const value of Object.values(mat)) {
           if (value && value.isTexture) value.dispose();
         }

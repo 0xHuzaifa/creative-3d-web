@@ -1,27 +1,42 @@
 # creative-3d-web
 
-Build a creative website from a short brief or redesign an existing one while preserving its working features. The skill chooses between still imagery, scroll-linked footage and real-time 3D based on the subject, available assets and visitor interaction.
+Build an award-caliber creative website from a short brief or redesign an existing one while preserving its working features. **Motion-first, 3D-optional** — it picks the lightest medium that actually looks extraordinary:
 
-## Try it
+1. **Mode 1 — High-Level GSAP & Editorial Motion *(Default — zero 3D)*** — Clip-path aperture reveals, `SplitText` line masks, scrubbed parallax, pinned curtain wipes, `Flip` shared-element morphs, SVG line-draws, velocity skew, and magnetic UI.
+2. **Mode 2 — 2D WebGL Photo Shaders** — Subtle GLSL wave/lens/RGB distortion directly on real photographs (no 3D models needed).
+3. **Mode 3 — Cinematic Media Scroll** — Supplied footage, pre-rendered 3D, or authorized AI video converted to a seekable `-g 1` MP4 (`assets/scrub-video.mjs`) or rolling WebP canvas frames.
+4. **Mode 4 — True Real-Time 3D *(Opt-in only)*** — Used only when a worthy `.glb`, Sculta massing, or intentional abstract sculpture exists (or interactive 3D is explicitly requested).
 
-Version 1.2.0 adds a [redesign workflow](references/redesign.md) for comparing a working site with a proposed or partially implemented redesign. It covers the opening view, scroll transitions, visual identity and the actions visitors depend on.
+## What's New in v1.3.0
 
-For a proposal before coding, try “Audit our existing homepage and plan a more visual version. Show what happens on the first scroll, which interactions will change and how we’ll verify the result on phones. Stop after the plan.”
+- **Motion-first routing:** Stops agents from forcing blocky `BoxGeometry` scenes next to real photography.
+- **[`references/signature-recipes.md`](references/signature-recipes.md):** 9 copy-ready high-level GSAP, SVG, `Flip`, mobile-synced gallery, and 2D photo-shader recipes.
+- **Concrete reliability snippets:** Single-owner waypoint interpolator, Lenis `onComplete` orbit transitions, fixed-HUD safe zones, ARIA tab arrow keys, `sunDir ↔ keyLight` sync, single-grain enforcement, and deduplicated GPU disposal.
+- **Updated [`assets/palettes.json`](assets/palettes.json):** Editorial motion metadata (`ease`, `lenisLerp`, `tempo`, `recommendedMode`).
+- **Safer [`assets/scrub-video.mjs`](assets/scrub-video.mjs):** Safer end-frame clamp (`duration - 1 / 24`) for 24 fps encodes.
 
-- **New site** — “Use creative-3d-web to plan and build a fictional coastal residence showcase with a scroll walkthrough and an interactive floor model. No backend.”
-- **Redesign** — “Revamp our existing outdoor store. Use public/trail.mp4 for the opening reveal. Keep product filters, cart and checkout working. Compare mobile before and after.”
+---
 
-For generated video, provide an export or an authorized generation tool. The skill includes a [shot planning and playback guide](references/cinematic-media.md) and a [scroll player](assets/scrub-video.mjs). It does not include Flow or Higgsfield access. Without footage, the agent can build a still-led version and supply a generation prompt.
+## Try It
+
+- **New site (no 3D needed):** *"Use creative-3d-web to build a luxury coastal residence showcase using our photos in public/images with high-level GSAP scroll choreography and blueprint line draws. No backend."*
+- **2D photo shader:** *"Build a photography portfolio using Mode 2 subtle WebGL ripple and scroll-velocity distortion on the gallery plates."*
+- **Redesign:** *"Revamp our existing store homepage. Keep product filters, cart and checkout working. Compare desktop and mobile before and after."*
+- **Plan only:** *"Audit our existing homepage and plan a more visual version. Show what happens on the first scroll, which interactions will change and how we'll verify it on phones. Stop after the plan."*
+
+For generated video, provide an export or an authorized generation tool. This skill includes a [shot planning & playback guide](references/cinematic-media.md) and a [scroll player](assets/scrub-video.mjs); it does not include Flow or Higgsfield accounts or APIs.
+
+---
 
 ## Install
 
-### Option 1 — Via `skills` CLI (after publishing to GitHub)
+### Via `skills` CLI
 
 ```bash
-npx skills add 0xhuzaifa/creative-3d-web
+npx skills add 0xHuzaifa/creative-3d-web
 ```
 
-### Option 2 — Manual Install
+### Manual Install
 
 Copy this folder into your agent's skills directory:
 
@@ -36,20 +51,21 @@ Copy this folder into your agent's skills directory:
 
 ```text
 creative-3d-web/
-├── SKILL.md                          # Core router, workflow & guardrails
+├── SKILL.md                          # Core 4-mode router, workflow & guardrails
 ├── README.md                         # Human docs & install instructions
 ├── LICENSE                           # MIT License
 ├── references/
-│   ├── redesign.md                   # Baseline, research, storyboard and acceptance checks
-│   ├── cinematic-media.md            # Shot planning and playback
+│   ├── signature-recipes.md          # Copy-ready Mode 1 (GSAP/SVG/Flip) & Mode 2 (photo shader) recipes
 │   ├── art-direction.md              # Palettes, typography, grid rhythm & anti-slop rules
-│   ├── threejs-shaders.md            # Three.js setup, glass/water GLSL, post-processing
-│   ├── motion-choreography.md        # GSAP + Lenis & Anime.js v4 patterns
-│   ├── asset-media-pipeline.md       # Blender, Sculta, glTF-Transform, 3DGS & AI video
-│   └── performance-qa.md             # FPS caps, culling, reduced motion & visual QA loop
+│   ├── motion-choreography.md        # Lenis + GSAP, waypoint interpolator, HUD safe zones, Anime.js v4
+│   ├── redesign.md                   # Baseline audit, research, storyboard & acceptance checks
+│   ├── cinematic-media.md            # Shot planning, generation fallback & playback
+│   ├── threejs-shaders.md            # Optional WebGL setup, sunDir sync, glass/water GLSL, disposal
+│   ├── asset-media-pipeline.md       # Blender, Sculta, glTF-Transform & 3DGS
+│   └── performance-qa.md             # Perf caps, accessibility, regression matrix & visual QA
 ├── assets/
-│   ├── scrub-video.mjs               # Scroll-linked MP4 player
-│   └── palettes.json                 # Ready-to-use architectural/editorial CSS palettes
+│   ├── palettes.json                 # Editorial palettes with typography & motion metadata
+│   └── scrub-video.mjs               # Zero-dependency seek-throttled MP4 scrub player
 └── scripts/
     └── extract_frames.py             # FFmpeg helper: WebP canvas sequence or -g 1 MP4
 ```
@@ -58,22 +74,17 @@ creative-3d-web/
 
 ## Helper Script
 
-With Python 3.9+ and FFmpeg on PATH, convert a `.mp4` / `.mov` clip (e.g., from Blender Cycles, Google Flow, or Higgsfield) into a scroll-scrubbed WebP sequence:
+With Python 3.9+ and FFmpeg on `PATH`, convert an `.mp4` / `.mov` clip into a scroll-scrubbed WebP sequence or dense-keyframe MP4:
 
 ```bash
+# WebP frame sequence (best scrub feel)
 python scripts/extract_frames.py input.mp4 --out public/frames --mode webp --fps 24 --width 1280 --quality 80
-```
 
-Preview the exact FFmpeg command without executing it:
-
-```bash
-python scripts/extract_frames.py input.mp4 --out public/frames --mode webp --dry-run
-```
-
-Encode a single dense-keyframe MP4 instead (when you can't serve individual images):
-
-```bash
+# Single dense-keyframe MP4 (-g 1)
 python scripts/extract_frames.py input.mp4 --out public/hero-scrub.mp4 --mode mp4 --gop 1 --width 1280
+
+# Preview FFmpeg command without executing
+python scripts/extract_frames.py input.mp4 --out public/frames --mode webp --dry-run
 ```
 
 ---
@@ -85,14 +96,6 @@ python scripts/extract_frames.py input.mp4 --out public/hero-scrub.mp4 --mode mp
 - [`donmccurdy/glTF-Transform`](https://github.com/donmccurdy/glTF-Transform) — CLI/SDK for Draco, Meshopt & KTX2 compression
 - [`wrong-nebula/sculta`](https://github.com/wrong-nebula/sculta) — Lightweight Rust headless B-rep/CSG modeling engine for AI agents
 - [`darkroomengineering/lenis`](https://github.com/darkroomengineering/lenis) — Smooth inertial scroll library
-
----
-
-## Publishing Checklist
-
-1. Push the contents of this folder to a public GitHub repository at `https://github.com/0xhuzaifa/creative-3d-web`.
-2. Test installation locally: `npx skills add ./creative-3d-web`.
-3. Submit/index on community directories (e.g., `skills.sh`, `agentskills.io`).
 
 ---
 
