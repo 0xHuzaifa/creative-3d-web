@@ -40,6 +40,18 @@ Open the live app in a real browser and inspect screenshots at:
 
 ## Regression checks for interactive pages
 
+For redesigns use the [original journey and approved storyboard](redesign.md) as the comparison. Run these checks at equivalent content positions because page heights can change.
+
+| Check | What to compare |
+| --- | --- |
+| Opening | Fresh load at the top, then after fonts and assets settle. Check the actual subject, brand, heading and primary action for cropping, obstruction or an empty stage. |
+| First gesture | Scroll slowly, pause midway, reverse and continue. Verify what moves, stays anchored and hands off to the next section. Repeat with touch. |
+| Signature sequence | Compare entry, middle and release. Drag or scroll backward and confirm the intended state returns. A timed fade that completes while scrolling is paused cannot demonstrate progress-linked motion. |
+| Visual evidence | Identify where each key claim is demonstrated. Check whether a visitor can recognize the subject, distinguish the offerings and find the next action without reading every paragraph. |
+| Completion | Follow the original conversion path and verify state, destination and feedback. Repeat using keyboard and reduced motion. |
+
+For reported losses, check whether the intended component actually mounts, whether animations target visible elements and whether a fallback accidentally runs on capable devices. Record which viewport and motion settings produced the result.
+
 - Inspect the shortest supported viewport, enlarged type and long labels. Reserve space for fixed controls, safe-area insets and sticky headers. Check overlaps at chapter boundaries and while menus or exploration controls are open.
 - Start fresh, refresh mid-page, reverse quickly, jump via navigation and interrupt transitions. At identical progress verify camera, labels, lighting and active controls agree. Test orbit entry from the footer, drag, zoom, exit and normal touch scrolling afterward.
 - Swipe galleries on mobile and verify counters track the visible slide. Exercise tab arrow keys, focus restoration and keyboard access. Compare claims, counts and labels against diagrams, images and actual data.

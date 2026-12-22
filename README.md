@@ -4,6 +4,10 @@ Build a creative website from a short brief or redesign an existing one while pr
 
 ## Try it
 
+Version 1.2.0 adds a [redesign workflow](references/redesign.md) for comparing a working site with a proposed or partially implemented redesign. It covers the opening view, scroll transitions, visual identity and the actions visitors depend on.
+
+For a proposal before coding, try “Audit our existing homepage and plan a more visual version. Show what happens on the first scroll, which interactions will change and how we’ll verify the result on phones. Stop after the plan.”
+
 - **New site** — “Use creative-3d-web to plan and build a fictional coastal residence showcase with a scroll walkthrough and an interactive floor model. No backend.”
 - **Redesign** — “Revamp our existing outdoor store. Use public/trail.mp4 for the opening reveal. Keep product filters, cart and checkout working. Compare mobile before and after.”
 
@@ -36,6 +40,7 @@ creative-3d-web/
 ├── README.md                         # Human docs & install instructions
 ├── LICENSE                           # MIT License
 ├── references/
+│   ├── redesign.md                   # Baseline, research, storyboard and acceptance checks
 │   ├── cinematic-media.md            # Shot planning and playback
 │   ├── art-direction.md              # Palettes, typography, grid rhythm & anti-slop rules
 │   ├── threejs-shaders.md            # Three.js setup, glass/water GLSL, post-processing
