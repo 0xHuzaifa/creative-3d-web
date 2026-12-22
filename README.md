@@ -1,20 +1,13 @@
 # creative-3d-web
 
-An open-source **Agent Skill** (`SKILL.md`) for designing and engineering award-caliber, high-performance 3D and motion-driven websites — built for **Three.js / WebGL**, **GLSL shaders**, **GSAP** / **Anime.js v4**, **Lenis**, **Blender / Sculta** asset pipelines, and **scroll-scrubbed media**.
+Build a creative website from a short brief or redesign an existing one while preserving its working features. The skill chooses between still imagery, scroll-linked footage and real-time 3D based on the subject, available assets and visitor interaction.
 
-Designed for the [Agent Skills open standard](https://agentskills.io) so it works out of the box across **Antigravity**, **Claude Code**, **Cursor**, **Codex**, and **Gemini CLI**.
+## Try it
 
----
+- **New site** — “Use creative-3d-web to plan and build a fictional coastal residence showcase with a scroll walkthrough and an interactive floor model. No backend.”
+- **Redesign** — “Revamp our existing outdoor store. Use public/trail.mp4 for the opening reveal. Keep product filters, cart and checkout working. Compare mobile before and after.”
 
-## What This Skill Teaches Your Agent
-
-- **Taste & Art Direction** — Editorial luxury palettes, variable-font + technical-mono pairings, whitespace pacing, and explicit anti-slop bans.
-- **3D Scene & Shader Craft** — ACESFilmic tone mapping, PBR glass (`transmission`), procedural noise/water/dissolve GLSL shaders, selective bloom + grain, zero-GC render loops, and GPU disposal.
-- **Scroll Choreography** — Exact **Lenis + GSAP ScrollTrigger** wiring (`SplitText`, pinned horizontal galleries, `matchMedia`) and **Anime.js v4** (`onScroll()` + Three.js adapter + springs).
-- **Asset & Media Pipelines** — **Blender Cycles** baked lightmaps (`UV2`, `flipY = false`, Draco + KTX2), **Sculta** agent-driven parametric `.glb` massing (with honest UV/bake limits), **3D Gaussian Splatting**, and **WebP canvas frame scrubbing** vs. `-g 1` keyframe MP4 encoding.
-- **Performance & Visual QA** — DPR capping (`max 2`), `IntersectionObserver` culling, non-blocking canvas fade-ins, `prefers-reduced-motion` fallbacks, and desktop + mobile screenshot verification.
-
----
+For generated video, provide an export or an authorized generation tool. The skill includes a [shot planning and playback guide](references/cinematic-media.md) and a [scroll player](assets/scrub-video.mjs). It does not include Flow or Higgsfield access. Without footage, the agent can build a still-led version and supply a generation prompt.
 
 ## Install
 
@@ -43,12 +36,14 @@ creative-3d-web/
 ├── README.md                         # Human docs & install instructions
 ├── LICENSE                           # MIT License
 ├── references/
+│   ├── cinematic-media.md            # Shot planning and playback
 │   ├── art-direction.md              # Palettes, typography, grid rhythm & anti-slop rules
 │   ├── threejs-shaders.md            # Three.js setup, glass/water GLSL, post-processing
 │   ├── motion-choreography.md        # GSAP + Lenis & Anime.js v4 patterns
 │   ├── asset-media-pipeline.md       # Blender, Sculta, glTF-Transform, 3DGS & AI video
 │   └── performance-qa.md             # FPS caps, culling, reduced motion & visual QA loop
 ├── assets/
+│   ├── scrub-video.mjs               # Scroll-linked MP4 player
 │   └── palettes.json                 # Ready-to-use architectural/editorial CSS palettes
 └── scripts/
     └── extract_frames.py             # FFmpeg helper: WebP canvas sequence or -g 1 MP4
@@ -58,7 +53,7 @@ creative-3d-web/
 
 ## Helper Script
 
-Convert any `.mp4` / `.mov` clip (e.g., from Blender Cycles, Google Flow, or Higgsfield) into a buttery scroll-scrubbed WebP sequence:
+With Python 3.9+ and FFmpeg on PATH, convert a `.mp4` / `.mov` clip (e.g., from Blender Cycles, Google Flow, or Higgsfield) into a scroll-scrubbed WebP sequence:
 
 ```bash
 python scripts/extract_frames.py input.mp4 --out public/frames --mode webp --fps 24 --width 1280 --quality 80

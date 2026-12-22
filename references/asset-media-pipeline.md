@@ -46,22 +46,6 @@ Best strictly for **real, existing physical properties** captured via drone/vide
 
 ---
 
-## 4. AI Video (Google Flow / Veo, Higgsfield) & Scroll-Scrubbed Canvas Sequences
+## 4. Video and image sequences
 
-Use AI video **sparingly as editorial cinema**, never as a replacement for real WebGL interaction:
-- **Sweet spot:** 1 short (`4–6s`) muted ambient loop inside an editorial frame, **OR** 1 scroll-scrubbed reveal sequence (`90–150` WebP frames).
-- **Watch for AI archviz hallucinations:** warped window mullions, drifting staircases, inconsistent reflections between shots. Inspect frame-by-frame before shipping.
-
-### Why Raw MP4 Scrubbing Stutters (and Both Fixes)
-
-Standard web MP4s compress inter-frame deltas (sparse keyframes). Mapping scroll directly to `video.currentTime` forces expensive reverse seeks and stalls badly in **Safari and mobile browsers**.
-
-| Fix | Command / Helper | Trade-off |
-| :--- | :--- | :--- |
-| **Option 1 — WebP Canvas Sequence *(Best feel)*** | `python scripts/extract_frames.py clip.mp4 --out public/frames --mode webp --fps 24 --width 1280` | Buttery instant forward/reverse scrub, zero seek penalty. Keep **90–150 frames max** so iOS Safari memory doesn't crash. |
-| **Option 2 — Dense-Keyframe MP4 *(Single file)*** | `python scripts/extract_frames.py clip.mp4 --out public/scrub.mp4 --mode mp4 --gop 1 --width 1280` | Single HTTP request with byte-range streaming, but file size grows **4×–8×** (`-g 1` = every frame is an I-frame). |
-
-### Canvas Sequence Drawing Rules
-- Size `<canvas>` using `Math.min(window.devicePixelRatio, 2)` and redraw on resize using `cover` math (aspect-preserving fill).
-- Preload frame `0` first so the hero paints instantly; stream/preload remaining frames in progressive batches in the background.
-- On mobile or slow networks, skip high-res sequences or fall back cleanly to the crisp poster frame (`frame_0001.webp`) plus subtle CSS/GSAP parallax.
+See [cinematic media](cinematic-media.md) for shot planning, generation fallback, FFmpeg commands and playback.
