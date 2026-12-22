@@ -37,3 +37,11 @@ Open the live app in a real browser and inspect screenshots at:
 3. **Interactive States** — Test mood/lighting toggle (e.g., Day/Dusk/Night), camera viewpoint switches, hover states, and modal/drawer open states.
 4. **Mobile (`390×844`)** — Confirm zero horizontal overflow, readable typography scale, comfortable tap targets (`>= 44×44px`), and smooth scroll without stuck pins.
 5. **Console Cleanliness** — Zero JS runtime errors, zero WebGL warnings, zero missing textures or 404 assets.
+
+## Regression checks for interactive pages
+
+- Inspect the shortest supported viewport, enlarged type and long labels. Reserve space for fixed controls, safe-area insets and sticky headers. Check overlaps at chapter boundaries and while menus or exploration controls are open.
+- Start fresh, refresh mid-page, reverse quickly, jump via navigation and interrupt transitions. At identical progress verify camera, labels, lighting and active controls agree. Test orbit entry from the footer, drag, zoom, exit and normal touch scrolling afterward.
+- Swipe galleries on mobile and verify counters track the visible slide. Exercise tab arrow keys, focus restoration and keyboard access. Compare claims, counts and labels against diagrams, images and actual data.
+- Block media, disable WebGL and enable reduced motion separately. Check that content stays reachable without empty pinned space. Inspect the network for unnecessary downloads. Revisit routes to catch duplicate listeners, rendering loops and leaked GPU resources.
+- For redesigns compare baseline and final views and rerun the original primary journey. Record untested devices and unavailable browser checks explicitly.
