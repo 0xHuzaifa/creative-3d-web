@@ -1,60 +1,30 @@
-# Art Direction & Anti-Slop Rules
+# Direction from the brief
 
-Visual craft separates award-winning creative websites from generic "AI landing pages." Lock these decisions **before** touching Three.js or GSAP.
+## Find the material
 
----
+Write one sentence identifying the audience, their decision, the evidence they need and the action they can take. Inspect actual assets and copy. Pick something specific enough to recognize without a logo. Missing photography is a reason to explore a different medium, not to fabricate an unrelated setting.
 
-## 1. Visual Archetypes (Pick One, Commit Fully)
+Read terms in context. Software architecture means relationships between services. A model may be a predictor, a garment wearer or a physical object. Establish what the subject actually does before choosing how to show it.
 
-| Archetype | Surface & Mood | Best Suited For | Reference Inspiration |
-| :--- | :--- | :--- | :--- |
-| **Obsidian Monolith** | Deep charcoal/ink (`#0B0C0E`), muted stone (`#9E9B95`), controlled warm-bronze or ice-blue light source | Futuristic towers, flagship real estate, luxury tech hardware | *Hubtown*, *Lusion* |
-| **Warm Travertine Editorial** | Limestone/linen (`#F3EFEA`), espresso ink (`#191715`), antique brass accent (`#9B7E52`), generous whitespace | Residential architecture, boutique villas, interiors, studios | *OH Architecture*, *Casa di Solare* |
-| **Architectural Blueprint** | Slate paper (`#EAECEF` or `#0F141A`), hairline `1px` technical rules, crisp coordinates, restrained cobalt/vermilion accent | Masterplans, spatial systems, modular design showcases | Technical drafting monographs |
+## Explore alternatives before styling
 
----
+Sketch competing answers as small wireframes or short descriptions. For each specify:
 
-## 2. Typography Pairing System
+- What dominates the first screen, where the eye enters and how visitors act.
+- What the first gesture reveals and why the next piece of content follows.
+- What the visitor can inspect, change or compare, and how the experience ends.
+- What carries the identity through typography, spacing, imagery, color and timing. Derive these from the material, audience and brand.
 
-Pair **two contrasting voices** + **one optional technical accent**:
+Keep the required anchors fixed. Vary at least two structural choices between candidates, such as navigation, layout geometry, progression, main medium or interaction. Swapping fonts, colors and animation libraries leaves the same design. Include a direction that challenges the first obvious layout. Avoid giving every industry a permanent template.
 
-1. **Display Headline** — High-contrast editorial serif (e.g., *Cormorant Garamond*, *Instrument Serif*, *Playfair Display*, *Fraunces*) OR sculptural neo-grotesk / variable font (e.g., *Syne*, *Space Grotesk*, *Clash Display*, *Plus Jakarta Sans*). Use tight tracking (`-0.02em` to `-0.04em`) and generous scale (`clamp(3rem, 8vw, 7.5rem)`).
-2. **Body / UI** — Clean, highly legible grotesque (e.g., *Inter*, *DM Sans*, *Manrope*, *Satoshi*). Keep line length `45ch–65ch` and line-height `1.5–1.65`.
-3. **Technical / Architectural Specs** — Crisp monospace (e.g., *JetBrains Mono*, *IBM Plex Mono*, *Space Mono*) for coordinates, floor areas, elevations, and frame indices (e.g., `4,280 SQ FT · N 25°11'`). Set `tabular-nums`, uppercase, `letter-spacing: 0.08em–0.14em`, `11px–13px`.
+For example, the same music archive could support digging through annotated sleeves, following collaborations between artists or comparing recordings of one piece. Each choice changes the opening, navigation and kind of evidence needed. Choose based on the actual collection and audience.
 
-**Rule:** Always render headlines, body copy, navigation, and specs in **semantic HTML/DOM** layered cleanly above or alongside the `<canvas>` — never rasterize essential UI text into WebGL textures unless creating a purely decorative shader effect.
+## Select and test
 
----
+Discard candidates that obscure the main action, conflict with a required feature or depend on unavailable material. Prefer the one where the visitor learns most from the interaction. For motion-led work describe entry, midpoint, release, reverse and touch behavior. Preserve deliberate stillness where people need to read or decide.
 
-## 3. Spatial Grid, Rhythm & Framing
+Compare the chosen design with accessible earlier versions or references the user wants to avoid. Record the dominant subject, layout silhouette, section order and defining gesture of each. If the same sequence survives behind new labels, rebuild the repeated parts. Retain intentional continuity such as a requested portrait or brand navigation. Do not assume access to unrelated projects or claim knowledge of unseen generations.
 
-- **Whitespace is luxury.** Aim for 35–50% open breathing room on hero and editorial bands.
-- **Hairline structure:** Use subtle `1px` rules (`rgba(currentColor, 0.12)`) rather than heavy drop shadows or thick card borders.
-- **Asymmetric editorial pacing:** Alternate full-bleed moments (hero canvas, wide architectural frame) with tight, asymmetric two-column story bands (`5fr / 7fr`) and one pinned horizontal gallery.
-- **Consistent corner language:** Architectural sites look sharpest with crisp `0px` or ultra-subtle `2px–4px` radii — avoid chunky `24px` pill cards everywhere.
+For a series of iterations, carry forward a short description of the chosen direction and rejected patterns in the project’s existing design notes or handoff. When asked for a fresh take, use that record to explore a different organizing idea.
 
----
-
-## 4. Day / Dusk / Night Mood Transitions
-
-Real estate & architectural sites shine when lighting doubles as interaction. Tie a single mood state (`day` | `dusk` | `night`) to **CSS custom properties** *and* **Three.js uniforms** simultaneously:
-
-- Background fog/clear color
-- Key light elevation, color temperature, and intensity
-- HDRI / environment rotation & exposure (`toneMappingExposure`)
-- Window emissive intensity (cool sky reflection by day → warm amber glow `~2700K` at dusk/night)
-- UI foreground ink & hairline rule opacity (maintain WCAG AA contrast `>= 4.5:1` in every mood!)
-
----
-
-## 5. Anti-Slop Ban List
-
-Never include these unless the user explicitly asks for them:
-
-- Generic purple/magenta-to-cyan neon gradients or glowing wireframe grids
-- Rainbow bloom or cranked `UnrealBloomPass` intensity (> `0.45` destroys luxury photography)
-- Centered cookie-cutter SaaS hero with 3 identical rounded icon cards directly beneath
-- Cluttered listing-portal search bars, fake price badges, or loud "BUY NOW!" banners on a design showcase
-- Elastic/bouncy easing (`bounce`, excessive `back.out`) on architectural serif titles
-- Low-contrast `#777` body copy over busy moving backgrounds (always add a subtle scrim or reposition copy)
-- Fake unskippable 5-second loading spinners blocking HTML before the page appears
+Inspect the implemented page with decorative effects withheld. Can a visitor identify the offering and see credible evidence? Then enable motion. Does it reveal a relationship, explain a change, guide attention or express this particular brand? If the result resembles the rejected version, change the composition or interaction before refining its styling.
