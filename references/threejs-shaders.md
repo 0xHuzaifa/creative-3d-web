@@ -68,77 +68,8 @@ Pass `uProgress` (`0.0 → 1.0`) from GSAP ScrollTrigger or Anime.js `onScroll()
 ### B. Subtle Screen-Space Film Grain + Vignette (Apply Grain **Once**)
 Rather than stacking 6 expensive full-screen passes, combine vignette, mild chromatic shift (keep ≤ `0.0015`), and animated monochrome film grain (`0.025–0.04` alpha) into **one single final shader pass**. **Do not** also render a full-viewport CSS SVG `<feTurbulence>` grain overlay on top — double grain muddies shadows and wastes compositing cost.
 
-### B2. 2D Photo-Shader Plane (Mode 2 — Zero 3D Models)
+### B2. 2D Photo-Shader Plane (Zero 3D Models)
 For photography-led sites wanting tactile liquid wave/RGB distortion without building any 3D geometry, render simple `PlaneGeometry` meshes mapped to the site's high-res photographs using the fragment shader in [signature-recipes.md](./signature-recipes.md#9-mode-2--2d-webgl-photo-distortion-shader-no-3d-models).
-
-### B3. Architectural Hologram / Fresnel X-Ray Material & Section Cutaway (Mode 5)
-Instead of imitating photoreal brick/sofas with primitive boxes, build an **iconic architectural maquette / digital twin** that looks deliberate beside real photography:
-
-```js
-// Smoked translucent quartz + champagne Fresnel edge glow (X-Ray / Hologram)
-export function createHologramMaterial(color = 0xd7b98c, opacity = 0.22) {
-  return new THREE.ShaderMaterial({
-    transparent: true,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-    uniforms: {
-      uColor: { value: new THREE.Color(color) },
-      uOpacity: { value: opacity },
-      uTime: { value: 0 },
-    },
-    vertexShader: /* glsl */ `
-      varying vec3 vNormalW;
-      varying vec3 vViewDir;
-      varying vec3 vWorldPos;
-      void main() {
-        vec4 wp = modelMatrix * vec4(position, 1.0);
-        vWorldPos = wp.xyz;
-        vNormalW = normalize(mat3(modelMatrix) * normal);
-        vViewDir = normalize(cameraPosition - wp.xyz);
-        gl_Position = projectionMatrix * viewMatrix * wp;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform vec3 uColor;
-      uniform float uOpacity;
-      uniform float uTime;
-      varying vec3 vNormalW;
-      varying vec3 vViewDir;
-      varying vec3 vWorldPos;
-      void main() {
-        float fresnel = pow(1.0 - max(dot(normalize(vNormalW), normalize(vViewDir)), 0.0), 2.4);
-        float scan = 0.88 + 0.12 * sin(vWorldPos.y * 14.0 - uTime * 2.2);
-        vec3 col = uColor * (0.45 + fresnel * 1.45) * scan;
-        gl_FragColor = vec4(col, clamp(uOpacity * 0.4 + fresnel * 0.72, 0.0, 0.92));
-      }
-    `,
-  });
-}
-
-// Live architectural section-cut clipping plane (requires renderer.localClippingEnabled = true)
-const sectionPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 12); // slide constant down to slice!
-material.clippingPlanes = [sectionPlane];
-```
-
-**Exploded-floor rule:** Group geometry by logical architectural layers (`poolBasin`, `groundSlab`, `salonCore`, `atriumStairs`, `upperWing`, `roofPlane`) and animate `group.position.y = baseY + explodeProgress * layerOffset` via GSAP ScrollTrigger or an interactive slider — **zero box sofas, zero dodecahedron trees.**
-
-### B4. 3D-to-2D Projected Hotspot Pins (`⊙`)
-Project 3D anchor points cleanly onto absolute HTML overlay pins once per frame inside `rAF` (never thrash `getBoundingClientRect` per pin):
-
-```js
-const _proj = new THREE.Vector3();
-function updatePin(pinEl, worldPos, camera, width, height) {
-  _proj.copy(worldPos).project(camera);
-  const visible = _proj.z > -1 && _proj.z < 1;
-  pinEl.style.opacity = visible ? '1' : '0';
-  pinEl.style.pointerEvents = visible ? 'auto' : 'none';
-  if (visible) {
-    const x = (_proj.x * 0.5 + 0.5) * width;
-    const y = (-_proj.y * 0.5 + 0.5) * height;
-    pinEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -50%)`;
-  }
-}
-```
 
 ### C. Zero-GC Render Loops & `InstancedMesh`
 - Repeat elements (window louvers, facade fins, floating dust motes, structural columns) **must** use `THREE.InstancedMesh` instead of hundreds of individual meshes — keeps draw calls tiny.

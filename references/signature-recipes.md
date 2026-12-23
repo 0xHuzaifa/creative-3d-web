@@ -1,6 +1,6 @@
-# Signature Motion Recipes (Mode 1 & Mode 2 — Zero 3D Objects Required)
+# Individual motion techniques
 
-Repeated `opacity: 0 → 1` fade-ups feel like a template. Give every chapter **one intentional mechanical idea** using high-level GSAP, SVG, CSS `clip-path`, `Flip`, or subtle 2D photo shaders.
+Select a technique after defining the interaction and its purpose. Skip unrelated examples.
 
 > All GSAP recipes assume `gsap.registerPlugin(ScrollTrigger, SplitText, Flip)` inside `gsap.matchMedia()` so reduced-motion users and small screens stay clean.
 
@@ -207,7 +207,7 @@ viewport.addEventListener(
 
 ---
 
-## 9. Mode 2 — 2D WebGL Photo Distortion Shader (No 3D Models!)
+## 9. 2D WebGL Photo Distortion Shader (No 3D Models!)
 
 When you want *liquid, tactile WebGL energy* directly on **real photographs** (like Lusion / Codrops showcases) without building any 3D geometry:
 
@@ -238,12 +238,3 @@ void main() {
 *Keep distortion subtle:* If copy sits near the image, cap `uVelocity` shift at `0.004` so photographs still read as crisp editorial art, not warped memes. Always keep the underlying `<img>` accessible (`alt`, SEO, fallback when WebGL is unavailable).
 
 ---
-
-## 10. Mode 5 — Paired Day/Night Crossfade Hero + Spatial Hotspot Pins (`⊙`)
-
-Inspired by *ERA Residence*: keep architecture **100% photorealistic** while giving instant atmosphere control and interactive spatial exploration — **no heavy 3D download required above the fold**.
-
-- Generate or shoot **two matched renders** from the exact same camera angle (`hero-day.jpg` + `hero-night.jpg`).
-- Stack both full-bleed inside the hero frame; crossfade `opacity` smoothly when toggling `data-mood="day" | "dusk" | "night"` (zero layout shift, instant visual reward!).
-- Float subtle pulsing circular hotspot buttons (`button.hotspot-pin`, `aria-expanded`) at percentage coordinates over key architectural moments (Pool, Cantilever, Salon). Clicking reveals a compact plate card or smoothly scrolls/flies to that matching view in the 3D Architectural Twin.
-- Add a slow, soft CSS radial mist/cloud layer drifting across the sky (`pointer-events: none`) and a rotating minimalist circular emblem mark for unmistakable editorial polish.
